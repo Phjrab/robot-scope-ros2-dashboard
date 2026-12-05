@@ -1,6 +1,8 @@
 # 2026-12-05 브랜치 정리 · robot-scope-ros2-dashboard
 
-원격 브랜치는 최초 21개(main 1, integration 1, review 19)에서 PR #4 게시 후 22개, 독립 브랜치 16개 삭제 후 6개가 됐다. 최초 열린 PR은 0개였다. 삭제 직전 열린 PR의 head/base와 원격 tip을 다시 조회하고, 원격 archive 태그 일치와 SHA 조건부 원자적 삭제를 확인했다. 6개에는 main과 PR #4 브랜치, 복구 원본 4개가 포함된다.
+원격 브랜치는 최초 **21개**(main 1, integration 1, review 19)에서 정리 PR 게시 후 22개, 원본 16개 삭제 후 **6개**가 됐다. 별도 사용자 검토용 [README PR #5](https://github.com/Phjrab/robot-scope-ros2-dashboard/pull/5)의 브랜치를 포함하면 **7개**다. 최초 열린 PR은 0개였다. 삭제 직전에 열린 PR의 head/base·원격 tip·백업 태그를 대조하고 SHA 조건을 건 원자적 삭제 후 다시 확인했다.
+
+[Salvage PR #4](https://github.com/Phjrab/robot-scope-ros2-dashboard/pull/4)와 복구 원본 4개는 보류 중이다. 정리 작업에서 병합한 PR은 0개다. Ubuntu CI는 통과했고 macOS 전체 검사는 실패했다. 20개 원본 tip 모두 원격 archive 태그와 일치한다.
 
 ## 브랜치별 판정
 
@@ -48,8 +50,11 @@ C3 리뷰 전용 push workflow는 브랜치가 삭제되면 해당 이름으로 
 
 ## 검사와 보류
 
-JavaScript 기본 테스트 781개, C3 ES 모듈 테스트 22개, 프런트엔드 구문 136개, Ruff, mypy 설정 범위 4개 파일, 추적 파일 비밀값 검사 및 원본 Git blob 대조가 통과했다. C4는 package.xml의 빌드 방식과 설치 입력 경로를 대조했다. 로컬에 ROS Humble/ament_cmake가 없어 native 빌드는 미실행이다. 장치 운용은 0회다.
+| 검사 | 결과 |
+|---|---|
+| Ubuntu CI | 복구 파일과 정리표를 포함한 6cae073의 push 7/7, pull_request 7/7 성공. 두 Ubuntu 환경에서 Python 전체 탐색·정적 검사·의존성 감사·JavaScript·브라우저 회귀를 실행했다. [push CI](https://github.com/Phjrab/robot-scope-ros2-dashboard/actions/runs/47533904135) · [PR CI](https://github.com/Phjrab/robot-scope-ros2-dashboard/actions/runs/47533908876) |
+| macOS Python 전체 검사 | Python 3.13.2에서 3,854개. 첫 실행은 실패 13·오류 73·skip 37. 임시 파일 소유 그룹과 경로를 바로잡은 재실행은 실패 6·오류 67·skip 37. Linux의 프로세스 식별 파일을 읽는 경로에서 오류 67개와 실패 5개가 발생했다. 그중 대기 assertion 4개는 원래 main에서도 같은 호출 스택에 도달해 재현됐다. 나머지 SLAM overlay assertion 1개는 단독 재실행에서 통과했다. |
+| JavaScript 및 C3 브라우저 | 기본 테스트 781개, 자동 형식 판별을 끈 C3 모듈 테스트 22개, 구문 검사 136개 통과. 첫 C3 브라우저 실행은 Chromium 11/11, WebKit 7/11이었다. 같은 조건의 단독 재실행에서 둘 모두 11/11로 통과했다. 복구한 JSON을 쓰는 만료 통지 사례는 매번 양쪽 엔진에서 통과했다. |
+| 기타 오프라인 검사 | Ruff, mypy 설정 대상 4파일, secret scan, 원본 blob 5개, 문서 링크와 fixture 스키마 대조 통과. C4는 package.xml과 CMake의 패키지명·빌드 방식·설치 대상, XML·Python 구문을 확인했다. 로컬에 ROS Humble/CMake/colcon이 없어 native 빌드는 미실행이다. 장치 운용은 0회다. |
 
-C3 브라우저 최초 결과는 Chromium 11/11, WebKit 7/11이었다. 동일한 테스트를 단독 실행해 Chromium 11/11, WebKit 11/11을 확인했다. 복원한 JSON을 사용하는 만료 통지 사례는 두 실행 모두 양쪽 엔진에서 통과했다.
-
-macOS Python 3.13.2 전체 탐색 첫 실행은 3,854개 중 실패 13, 오류 73, skip 37이었다. 68건에서 Linux /proc 부재가 확인됐고 임시 경로 소유 그룹도 Hesai 테스트에 영향을 주었다. 소유 그룹을 바로잡은 재검사 14개는 통과했다. 저장소의 대상 플랫폼인 Ubuntu 22.04/24.04 전체 CI와 정정된 macOS 환경의 전수 결과를 확인 중이다.
+macOS 전체 검사의 실패 처리 기준을 확인할 때까지 PR #4 병합 및 4개 원본 삭제를 보류한다. 이 문서의 후속 편집은 정리 영수증 갱신이며 해당 HEAD의 검사는 [PR #4 Checks](https://github.com/Phjrab/robot-scope-ros2-dashboard/pull/4/checks)에 기록된다.
